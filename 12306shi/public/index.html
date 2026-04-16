@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国铁路12306试验</title>
+    <link rel="shortcut icon" href="..\imgs\favicon.ico" type="imge/x-icon">
+    <link rel="stylesheet" href="../css/12306.css">
+</head>
+<body>
+
+
+    <!-- 12306顶部的布局的实现 -->
+     <div class="tll">
+        <img class="tll_img"  src="../imgs/logo@2x.png" alt="中国铁路12306">
+
+        <div class="tll_sh">
+            <div>
+                <input class="tll_sh_inp" type="text" placeholder="搜索车票/餐饮/常旅客/相关规章" />
+                <img class="tll_sh_img" src="../imgs/搜索3.png" alt="搜索">
+
+                <div class="tll_sh_list">
+                    <ul>
+                        <li><a href="" class="tll_sh_a">English</a></li>
+                        <li><span>|</span></li>
+                        <li><a href="" class="tll_sh_a">我的12306</a></li>
+                        <li><span>|</span></li>
+                        <li><a href="#" id="loginLink" class="tll_sh_a2">登录</a></li>
+                        <li><a href="#" id="registerLink" class="tll_sh_a2">注册</a></li>
+                        <li><span class="user-status" id="userStatus"></span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+     </div>
+
+     <!-- 12306顶部的导航实现 -->
+      <div class="tl2">
+        <div class="tl2_cen">
+                <ul>
+                    <li><a href="" class="tl2_cen_first">首页</a></li>
+                    <li><a href="">车票&or;</a></li>
+                    <li><a href="">团购服务&or;</a></li>
+                    <li><a href="">会员服务&or;</a></li>
+                    <li><a href="">站车服务&or;</a></li>
+                    <li><a href="">商旅服务&or;</a></li>
+                    <li><a href="">出行指南&or;</a></li>
+                    <li><a href="">信息查询&or;</a></li>
+                </ul>
+             </div>
+      </div>
+
+      <!-- 12306轮播图的实现 -->
+      <!-- <div class="tl3"> -->
+        <!-- 轮播图容器 -->
+        <!-- <div class="slides-container">
+            <div class="slide active" style="background-image: url('../imgs/banner12.jpg');"></div>
+            <div class="slide" style="background-image: url('../imgs/banner0619.jpg');"></div>
+            <div class="slide" style="background-image: url('../imgs/banner20200707.jpg');"></div>
+            <div class="slide" style="background-image: url('../imgs/banner20201223.jpg');"></div>
+        </div> -->
+                
+        <!-- 轮播图控制点 -->
+        <!-- <div class="slide-controls">
+            <div class="slide-control active" data-index="0"></div>
+            <div class="slide-control" data-index="1"></div>
+            <div class="slide-control" data-index="2"></div>
+            <div class="slide-control" data-index="3"></div>
+        </div> -->
+            <!-- 轮播图部分 -->
+    <div class="tl3">
+        <!-- 轮播图容器 -->
+        <div class="slides-container">
+            <div class="slide active" style="background-image: url('../imgs/banner12.jpg');"></div>
+            <div class="slide" style="background-image: url('../imgs/banner0619.jpg');"></div>
+            <div class="slide" style="background-image: url('../imgs/banner20200707.jpg');"></div>
+            <div class="slide" style="background-image: url('../imgs/banner20201223.jpg');"></div>
+        </div>
+                
+        <!-- 轮播图控制点 -->
+        <div class="slide-controls">
+            <div class="slide-control active" data-index="0"></div>
+            <div class="slide-control" data-index="1"></div>
+            <div class="slide-control" data-index="2"></div>
+            <div class="slide-control" data-index="3"></div>
+        </div>
+
+        <!-- 车票查询窗口 -->
+            <div class="ticket-query">
+                <div class="query-container">
+                    <div class="query-tabs">
+                        <div class="tab active">单程</div>
+                        <div class="tab">往返</div>
+                    </div>
+                    
+                    <div class="query-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>出发地</label>
+                                <div class="input-wrapper">
+                                    <input type="text" placeholder="请输入出发地" value="北京">
+                                    <span class="swap-stations" title="切换出发地和目的地">⇅</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>目的地</label>
+                                <div class="input-wrapper">
+                                    <input type="text" placeholder="请输入目的地" value="上海">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>出发日期</label>
+                                <div class="input-wrapper date-input">
+                                    <input type="text" placeholder="选择日期" value="2025-09-15 周一">
+                                    <span class="date-icon">📅</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>乘客</label>
+                                <div class="input-wrapper">
+                                    <input type="text" value="1成人" readonly>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>席别</label>
+                                <div class="input-wrapper">
+                                    <select>
+                                        <option>不限</option>
+                                        <option>二等座</option>
+                                        <option>一等座</option>
+                                        <option>商务座</option>
+                                        <option>硬座</option>
+                                        <option>硬卧</option>
+                                        <option>软卧</option>
+                                        <option>高级软卧</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>学生票</label>
+                                <div class="input-wrapper">
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="query-button">
+                                <button class="query-btn">查询车票</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+      </div>
+
+      <!-- 12306客户预约展示 -->
+       <div class="tl4">
+        <ul>
+            <li>
+                <img src="../imgs/我的预约1.png"/>
+                <p>
+                    <a href="#">重点旅客预约</a>
+                </p>
+            </li>
+            <li>
+                <img src="../imgs/失物招领.png"/>
+                <p>
+                    <a href="#">遗失物品查找</a>
+                </p>
+            </li>
+            <li>                
+                <img src="../imgs/网约车服务.png"/>
+                <p>
+                    <a href="#">约车服务</a>
+                </p>
+            </li>
+            <li>                
+                <img src="../imgs/vehicle_truck_bag_filled.png"/>
+                <p>
+                    <a href="#">便民托运</a>
+                </p>
+            </li>
+            <li>                
+                <img src="../imgs/引导提示.png"/>
+                <p>
+                    <a href="#">车站引导</a>
+                </p>
+            </li>
+            <li>                
+                <img src="../imgs/图标_车站_车流_线.png"/>
+                <p>
+                    <a href="#">站车风采</a>
+                </p></li>
+            <li>                
+                <img src="../imgs/反馈.png"/>
+                <p>
+                    <a href="#">用户反馈</a>
+                </p>
+            </li>
+        </ul>
+       </div>
+
+       <!-- 会员服务 -->
+        <div class="tl5">
+            <div><img src="../imgs/abanner01.jpg" alt="" width="100%"></div>
+            <div class="tl5_fw"><img src="../imgs/abanner02.jpg" alt="" width="100%"></div>
+            <div class="tl5_fw2"><img src="../imgs/abanner05.jpg" alt="" width="100%"></div>
+            <div class="tl5_fw tl5_fw2"><img src="../imgs/abanner06.jpg" alt="" width="100%"></div>
+        </div>
+
+        <!-- 信息位置展示 -->
+        <div class="tl6">
+            <div class="tl6_div2">最新发布</div>
+            <div class="tl6_div">常见问题</div>
+            <div class="tl6_div">信用信息</div>
+        </div>
+
+        <div class="tl7">
+            <div class="tl7_msgl">
+                <ul type="square">
+                    <li>
+                        <a>公 告</a>
+                        <span>2024-12-11</span>
+                    </li>
+                    <li>
+                        <a>关于优化铁路车票改签规则的公告</a>
+                        <span>2024-01-11</span>
+                    </li>
+                    <li>
+                        <a>铁路旅客禁止、限制携带和托运物品目录</a>
+                        <span>2023-11-30</span>
+                    </li>
+                    <li>
+                        <a>公 告</a>
+                        <span>2022-12-22</span>
+                    </li>
+                    <li>
+                        <a>中国铁路上海局集团有限公司关于2025年9月12日-2025年10月11日增开部分旅客列车的公告</a>
+                        <span>2025-09-09</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="tl7_msgl">
+                <!-- <ul type="square"> -->
+                <ul>
+                    <li>
+                        <a>关于铁路客运推广全面数字化的电子发票的公告</a>
+                        <span>2024-11-07</span>
+                    </li>
+                    <li>
+                        <a>外国护照身份核验使用说明</a>
+                        <span>2023-12-11</span>
+                    </li>
+                    <li>
+                        <a>候补购票操作说明</a>
+                        <span>2024-09-08</span>
+                    </li>
+                    <li>
+                        <a>关于铁路车站起售时间的公告</a>
+                        <span>2022-12-22</span>
+                    </li>
+                    <li>
+                        <a>中国铁路上海局集团有限公司关于2025年9月12日-2025年10月11日增开部分旅客列车的公告</a>
+                        <span>2025-09-07</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="links-section">
+                <div class="links-title">友情链接</div>
+                <div class="links-grid">
+                    <div class="link-btn">
+                        <div class="link-icon blue-icon">
+                            <i class="fas fa-train"></i>
+                        </div>
+                        <span><img src="../imgs/link05.png" alt="" width="100%"></span>
+                    </div>
+                    <div class="link-btn">
+                        <div class="link-icon red-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <span><img src="../imgs/link02.png" alt=""  width="100%"></span>
+                    </div>
+                    <div class="link-btn">
+                        <div class="link-icon red-icon">
+                        </div>
+                        <span><img src="../imgs/link034.png" alt="" width="100%"></span>
+                    </div>
+                    <div class="link-btn">
+                        <div class="link-icon blue-icon square-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <span><img src="../imgs/link05.png" alt="" width="100%"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="qr-section">
+                <div class="qr-row">
+                    <div class="qr-item">
+                        <span>中国铁路官方微信</span>
+                        <div class="qr-code"><img src="..\imgs\zgtlwb.png" alt="" width="80px"></div>
+                    </div>
+                    <div class="qr-item">
+                        <span>中国铁路官方微博</span>
+                        <div class="qr-code"><img src="..\imgs\zgtlwb.png" alt="" width="80px"></div>
+                    </div>
+                    <div class="qr-item">
+                        <span>12306公众号</span>
+                        <div class="qr-code"><img src="..\imgs\zgtlwb.png" alt="" width="80px"></div>
+                    </div>
+                    <div class="qr-item">
+                        <span>铁路12306</span>
+                        <div class="qr-code"><img src="../imgs/download.png" alt="" width="80px"></div>
+                    </div>
+                    <div class="qr-notice">
+                        官方APP下载，目前铁路未授权其他网站或APP开展类似服务内容，敬请广大用户注意。
+                    </div>
+                </div>
+            </div>
+            
+            <div class="back-to-top">
+                <i class="fas fa-arrow-up"></i>
+            </div>
+        </div>
+        
+        <div class="footer-bar">
+            <div class="footer-info">
+                <div>版权所有2008-2025 中国铁道科学研究院集团有限公司 技术支持：铁旅科技有限公司</div>
+                <div class="footer-links">
+                    <span class="footer-link">京公网安备 11010802038392号</span>
+                    <span class="footer-link">京ICP备05020493号-4</span>
+                    <span class="footer-link">ICP证：京B2-20202537</span>
+                    <span class="footer-link">营业执照</span>
+                </div>
+            </div>
+            
+            <div class="accessibility-icon">
+                <i class="fas fa-wheelchair"></i>
+                <i class="fas fa-wifi" style="margin-left: 5px;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>用户登录</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">用户名</label>
+                    <input type="text" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">密码</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div id="loginError" class="error-message"></div>
+                <button type="submit" class="form-submit">登录</button>
+            </form>
+            <div class="form-footer">
+                还没有账号？<span class="form-switch" id="switchToRegister">立即注册</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>用户注册</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerUsername">用户名</label>
+                    <input type="text" id="registerUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">密码</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">确认密码</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">手机号</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div id="registerError" class="error-message"></div>
+                <button type="submit" class="form-submit">注册</button>
+            </form>
+            <div class="form-footer">
+                已有账号？<span class="form-switch" id="switchToLogin">立即登录</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// 用户数据存储和管理
+const UserManager = {
+    // 初始化用户数据
+    init: function() {
+        if (!localStorage.getItem('users')) {
+            localStorage.setItem('users', JSON.stringify([]));
+        }
+        this.updateUserStatus();
+    },
+    
+    // 获取所有用户
+    getUsers: function() {
+        return JSON.parse(localStorage.getItem('users') || '[]');
+    },
+    
+    // 保存用户
+    saveUser: function(user) {
+        const users = this.getUsers();
+        users.push(user);
+        localStorage.setItem('users', JSON.stringify(users));
+    },
+    
+    // 验证用户登录
+    validateUser: function(username, password) {
+        const users = this.getUsers();
+        return users.find(user => user.username === username && user.password === password);
+    },
+    
+    // 检查用户名是否存在
+    isUsernameExists: function(username) {
+        const users = this.getUsers();
+        return users.some(user => user.username === username);
+    },
+    
+    // 设置当前登录用户
+    setCurrentUser: function(user) {
+        if (user) {
+            localStorage.setItem('currentUser', JSON.stringify(user));
+        } else {
+            localStorage.removeItem('currentUser');
+        }
+        this.updateUserStatus();
+    },
+    
+    // 获取当前登录用户
+    getCurrentUser: function() {
+        const userStr = localStorage.getItem('currentUser');
+        return userStr ? JSON.parse(userStr) : null;
+    },
+    
+    // 用户登出
+    logout: function() {
+        this.setCurrentUser(null);
+    },
+    
+    // 更新用户状态显示
+    updateUserStatus: function() {
+        const userStatus = document.getElementById('userStatus');
+        const currentUser = this.getCurrentUser();
+        
+        if (currentUser) {
+            userStatus.textContent = `欢迎，${currentUser.username}`;
+            
+            // 更新登录/注册链接为注销
+            const loginLink = document.getElementById('loginLink');
+            const registerLink = document.getElementById('registerLink');
+            
+            loginLink.textContent = '登出';
+            loginLink.onclick = (e) => {
+                e.preventDefault();
+                this.logout();
+            };
+            
+            registerLink.style.display = 'none';
+        } else {
+            userStatus.textContent = '';
+            
+            const loginLink = document.getElementById('loginLink');
+            const registerLink = document.getElementById('registerLink');
+            
+            loginLink.textContent = '登录';
+            loginLink.onclick = (e) => {
+                e.preventDefault();
+                ModalManager.showLogin();
+            };
+            
+            registerLink.style.display = 'inline';
+            registerLink.onclick = (e) => {
+                e.preventDefault();
+                ModalManager.showRegister();
+            };
+        }
+    }
+};
+
+// 模态框管理
+const ModalManager = {
+    // 显示登录模态框
+    showLogin: function() {
+        document.getElementById('loginModal').style.display = 'block';
+        document.getElementById('registerModal').style.display = 'none';
+        this.clearErrors();
+    },
+    
+    // 显示注册模态框
+    showRegister: function() {
+        document.getElementById('registerModal').style.display = 'block';
+        document.getElementById('loginModal').style.display = 'none';
+        this.clearErrors();
+    },
+    
+    // 隐藏所有模态框
+    hideAll: function() {
+        document.getElementById('loginModal').style.display = 'none';
+        document.getElementById('registerModal').style.display = 'none';
+        this.clearFormFields();
+        this.clearErrors();
+    },
+    
+    // 清除表单字段
+    clearFormFields: function() {
+        document.getElementById('loginForm').reset();
+        document.getElementById('registerForm').reset();
+    },
+    
+    // 清除错误信息
+    clearErrors: function() {
+        document.getElementById('loginError').textContent = '';
+        document.getElementById('registerError').textContent = '';
+    },
+    
+    // 初始化模态框事件
+    init: function() {
+        const closeButtons = document.querySelectorAll('.close');
+        closeButtons.forEach(button => {
+            button.onclick = () => this.hideAll();
+        });
+        
+        window.onclick = (event) => {
+            if (event.target.classList.contains('modal')) {
+                this.hideAll();
+            }
+        };
+        
+        // 切换登录注册表单
+        document.getElementById('switchToRegister').onclick = () => this.showRegister();
+        document.getElementById('switchToLogin').onclick = () => this.showLogin();
+        
+        // 登录表单提交
+        document.getElementById('loginForm').onsubmit = (e) => {
+            e.preventDefault();
+            this.handleLogin();
+        };
+        
+        // 注册表单提交
+        document.getElementById('registerForm').onsubmit = (e) => {
+            e.preventDefault();
+            this.handleRegister();
+        };
+        
+        // 为顶部登录注册链接绑定事件
+        document.getElementById('loginLink').onclick = (e) => {
+            e.preventDefault();
+            this.showLogin();
+        };
+        
+        document.getElementById('registerLink').onclick = (e) => {
+            e.preventDefault();
+            this.showRegister();
+        };
+    },
+    
+    // 处理登录
+    handleLogin: function() {
+        const username = document.getElementById('loginUsername').value;
+        const password = document.getElementById('loginPassword').value;
+        const errorElement = document.getElementById('loginError');
+        
+        // 简单验证
+        if (!username || !password) {
+            errorElement.textContent = '请输入用户名和密码';
+            return;
+        }
+        
+        // 验证用户
+        const user = UserManager.validateUser(username, password);
+        
+        if (user) {
+            UserManager.setCurrentUser(user);
+            this.hideAll();
+            errorElement.textContent = '';
+            alert('登录成功！');
+        } else {
+            errorElement.textContent = '用户名或密码错误';
+        }
+    },
+    
+    // 处理注册
+    handleRegister: function() {
+        const username = document.getElementById('registerUsername').value;
+        const password = document.getElementById('registerPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const errorElement = document.getElementById('registerError');
+        
+        // 验证表单
+        if (!username || !password || !confirmPassword || !email || !phone) {
+            errorElement.textContent = '请填写所有字段';
+            return;
+        }
+        
+        if (password.length < 6) {
+            errorElement.textContent = '密码长度不能少于6位';
+            return;
+        }
+        
+        if (password !== confirmPassword) {
+            errorElement.textContent = '两次输入的密码不一致';
+            return;
+        }
+        
+        if (UserManager.isUsernameExists(username)) {
+            errorElement.textContent = '用户名已存在';
+            return;
+        }
+        
+        // 创建用户
+        const user = {
+            username,
+            password,
+            email,
+            phone,
+            registerDate: new Date().toISOString()
+        };
+        
+        // 保存用户
+        UserManager.saveUser(user);
+        
+        // 自动登录
+        UserManager.setCurrentUser(user);
+        
+        this.hideAll();
+        errorElement.textContent = '';
+        alert('注册成功！');
+    }
+};
+
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+    UserManager.init();
+    ModalManager.init();
+    
+    // 添加返回顶部功能
+    document.querySelector('.back-to-top').addEventListener('click', function() {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+});
+
+      // 轮播图功能实现
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有轮播图和控制点
+            const slides = document.querySelectorAll('.slide');
+            const controls = document.querySelectorAll('.slide-control');
+            let currentSlide = 0;
+            let slideInterval;
+            
+            // 切换到指定索引的幻灯片
+            function goToSlide(index) {
+                // 移除所有幻灯片的active类
+                slides.forEach(slide => slide.classList.remove('active'));
+                controls.forEach(control => control.classList.remove('active'));
+                
+                // 添加active类到当前幻灯片和控制点
+                slides[index].classList.add('active');
+                controls[index].classList.add('active');
+                
+                currentSlide = index;
+            }
+            
+            // 切换到下一张幻灯片
+            function nextSlide() {
+                let next = currentSlide + 1;
+                if (next >= slides.length) next = 0;
+                goToSlide(next);
+            }
+            
+            // 启动自动轮播
+            function startSlideShow() {
+                slideInterval = setInterval(nextSlide, 3000); // 3秒切换一次
+            }
+            
+            // 停止自动轮播
+            function stopSlideShow() {
+                clearInterval(slideInterval);
+            }
+            
+            // 为控制点添加点击事件
+            controls.forEach(control => {
+                control.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    goToSlide(index);
+                    // 重置自动轮播
+                    stopSlideShow();
+                    startSlideShow();
+                });
+            });
+            
+            // 鼠标悬停时暂停轮播，移出时继续
+            const sliderContainer = document.querySelector('.tl3');
+            sliderContainer.addEventListener('mouseenter', stopSlideShow);
+            sliderContainer.addEventListener('mouseleave', startSlideShow);
+            
+            // 初始化轮播
+            startSlideShow();
+        });
+    </script>
+</body>
+</html>
